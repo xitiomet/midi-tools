@@ -502,7 +502,7 @@
                   <chdir>.</chdir>
                   <jre>
                     <path>./jre</path>
-                    <minVersion>11</minVersion>
+                    <minVersion>17</minVersion>
                     <initialHeapSize>512</initialHeapSize>
                     <maxHeapSize>1024</maxHeapSize>
                     <opts>

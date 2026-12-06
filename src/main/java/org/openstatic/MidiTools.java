@@ -77,6 +77,7 @@ import javax.imageio.ImageIO;
 
 import java.awt.image.AffineTransformOp;
 import java.awt.geom.AffineTransform;
+import java.awt.image.BaseMultiResolutionImage;
 import java.awt.image.BufferedImage;
 import java.awt.BorderLayout;
 import java.awt.Toolkit;
@@ -202,6 +203,7 @@ public class MidiTools extends JFrame implements Runnable, ActionListener, MidiP
             }
         }, KeyStroke.getKeyStroke(KeyEvent.VK_S,KeyEvent.CTRL_DOWN_MASK),JComponent.WHEN_IN_FOCUSED_WINDOW );
         this.qrCodeMenu = new JMenu("QR Code");
+        this.qrCodeMenu.setIcon(getMenuIcon("qrcode16.png", "qrcode32.png"));
         this.qrCodeMenu.setMnemonic(KeyEvent.VK_Q);
         
         this.noneQrMenuItem = new JRadioButtonMenuItem("None");
@@ -238,12 +240,14 @@ public class MidiTools extends JFrame implements Runnable, ActionListener, MidiP
         this.bootstrapSSLItem.setActionCommand("bootstrap_ssl");
         
         this.openInBrowserItem = new JMenuItem("Open API in Default Browser");
+        this.openInBrowserItem.setIcon(getMenuIcon("url16.png", "url32.png"));
         this.openInBrowserItem.setEnabled(false);
         this.openInBrowserItem.setMnemonic(KeyEvent.VK_B);
         this.openInBrowserItem.addActionListener(this);
         this.openInBrowserItem.setActionCommand("open_api");
     
         this.openCanvasBrowserItem = new JMenuItem("Open Media Canvas in Default Browser");
+        this.openCanvasBrowserItem.setIcon(getMenuIcon("image16.png", "image32.png"));
         this.openCanvasBrowserItem.setEnabled(false);
         this.openCanvasBrowserItem.setMnemonic(KeyEvent.VK_C);
         this.openCanvasBrowserItem.addActionListener(this);
@@ -254,41 +258,49 @@ public class MidiTools extends JFrame implements Runnable, ActionListener, MidiP
         this.fileMenu = new JMenu("File");
         this.fileMenu.setMnemonic(KeyEvent.VK_F);
         this.resetConfigurationMenuItem = new JMenuItem("New Project");
+        this.resetConfigurationMenuItem.setIcon(getMenuIcon("file16.png", "file32.png"));
         this.resetConfigurationMenuItem.setMnemonic(KeyEvent.VK_N);
         this.resetConfigurationMenuItem.addActionListener(this);
         this.resetConfigurationMenuItem.setActionCommand("reset");
         
         this.exportConfigurationMenuItem = new JMenuItem("Save Project As");
+        this.exportConfigurationMenuItem.setIcon(getMenuIcon("saveas16.png", "saveas32.png"));
         this.exportConfigurationMenuItem.setMnemonic(KeyEvent.VK_A);
         this.exportConfigurationMenuItem.addActionListener(this);
         this.exportConfigurationMenuItem.setActionCommand("export");
         
         this.saveMenuItem = new JMenuItem("Save Project");
+        this.saveMenuItem.setIcon(getMenuIcon("save16.png", "save32.png"));
         this.saveMenuItem.setMnemonic(KeyEvent.VK_S);
         this.saveMenuItem.addActionListener(this);
         this.saveMenuItem.setActionCommand("save");
         
         this.importConfigurationMenuItem = new JMenuItem("Open Project");
+        this.importConfigurationMenuItem.setIcon(getMenuIcon("folder16.png", "folder32.png"));
         this.importConfigurationMenuItem.setMnemonic(KeyEvent.VK_O);
         this.importConfigurationMenuItem.addActionListener(this);
         this.importConfigurationMenuItem.setActionCommand("import");
 
         this.loadPluginMenuItem = new JMenuItem("Install Plugin from File");
+        this.loadPluginMenuItem.setIcon(getMenuIcon("addfile16.png", "addfile32.png"));
         this.loadPluginMenuItem.setMnemonic(KeyEvent.VK_P);
         this.loadPluginMenuItem.addActionListener(this);
         this.loadPluginMenuItem.setActionCommand("load_plugin");
 
         this.managePluginMenuItem = new JMenuItem("Manage Plugins");
+        this.managePluginMenuItem.setIcon(getMenuIcon("plug_in16.png", "plug_in.png"));
         this.managePluginMenuItem.setMnemonic(KeyEvent.VK_M);
         this.managePluginMenuItem.addActionListener(this);
         this.managePluginMenuItem.setActionCommand("manage_plugins");
         
         this.aboutMenuItem = new JMenuItem("About");
+        this.aboutMenuItem.setIcon(getMenuIcon("miditools16.png", "miditools32.png"));
         this.aboutMenuItem.setMnemonic(KeyEvent.VK_B);
         this.aboutMenuItem.addActionListener(this);
         this.aboutMenuItem.setActionCommand("about");
         
         this.exitMenuItem = new JMenuItem("Exit");
+        this.exitMenuItem.setIcon(getMenuIcon("exit16.png", "exit32.png"));
         this.exitMenuItem.setMnemonic(KeyEvent.VK_X);
         this.exitMenuItem.addActionListener(this);
         this.exitMenuItem.setActionCommand("exit");
@@ -308,6 +320,7 @@ public class MidiTools extends JFrame implements Runnable, ActionListener, MidiP
         this.actionsMenu.setMnemonic(KeyEvent.VK_A);
 
         this.routeputConnectMenuItem = new JMenuItem("Connect to MIDIChannel.net Room");
+        this.routeputConnectMenuItem.setIcon(getMenuIcon("rtpnet16.png", "rtpnet32.png"));
         this.routeputConnectMenuItem.setActionCommand("midichannel_net_connect");
         this.routeputConnectMenuItem.addActionListener(this);
         
@@ -2318,6 +2331,20 @@ public class MidiTools extends JFrame implements Runnable, ActionListener, MidiP
                 scaleOp.filter(rgbi, ri);
                 return ri;
             }
+        }
+    }
+
+    // Pairs a 16px icon with its 32px artwork so menus stay sharp on scaled (HiDPI) displays
+    public static ImageIcon getMenuIcon(String icon16, String icon32)
+    {
+        try
+        {
+            BufferedImage small = ImageIO.read(MidiTools.class.getResourceAsStream("/midi-tools-res/" + icon16));
+            BufferedImage large = ImageIO.read(MidiTools.class.getResourceAsStream("/midi-tools-res/" + icon32));
+            return new ImageIcon(new BaseMultiResolutionImage(small, large));
+        } catch (Exception e) {
+            e.printStackTrace(System.err);
+            return null;
         }
     }
 

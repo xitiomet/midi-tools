@@ -170,6 +170,8 @@ NoOwn:
 ;Interface Settings
 
   !define MUI_ABORTWARNING
+  !define MUI_ICON "${PROJECT_BASEDIR}\src\main\resources\windows.ico"
+  !define MUI_UNICON "${PROJECT_BASEDIR}\src\main\resources\windows.ico"
 
 ;--------------------------------
 ;Pages
@@ -177,6 +179,12 @@ NoOwn:
   !insertmacro MUI_PAGE_COMPONENTS
   !insertmacro MUI_PAGE_DIRECTORY
   !insertmacro MUI_PAGE_INSTFILES
+
+  ;Offer to launch MidiTools when installation completes
+  !define MUI_FINISHPAGE_RUN
+  !define MUI_FINISHPAGE_RUN_TEXT "Launch Midi Tools"
+  !define MUI_FINISHPAGE_RUN_FUNCTION LaunchMidiTools
+  !insertmacro MUI_PAGE_FINISH
   
   !insertmacro MUI_UNPAGE_CONFIRM
   !insertmacro MUI_UNPAGE_INSTFILES
@@ -235,6 +243,11 @@ Section "Java Runtime Environment" java
   SetOutPath "$INSTDIR\jre"
   File /r "${PROJECT_BASEDIR}\jre\*"
 SectionEnd
+
+Function LaunchMidiTools
+  ;The installer runs elevated, launching via explorer starts MidiTools as the regular user
+  Exec '"$WINDIR\explorer.exe" "$INSTDIR\MidiTools.exe"'
+FunctionEnd
 
 ;--------------------------------
 ;Uninstaller Section
